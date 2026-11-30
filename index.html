@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEIC 英→日＆多義語 一問一答単語カード</title>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+            en: ['"Inter"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    /* 3Dカードフリップ（CSS Grid重ね合わせで多義語の長文にも高さ自動追従） */
+    .flip-perspective {
+      perspective: 1400px;
+    }
+    .flip-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      transform-style: preserve-3d;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* スクロールバー調整 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+
+    /* トースト出現アニメーション */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 14px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 flex flex-col">
+
+  <!-- ==================== ヘッダー ==================== -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3">
+      <div class="flex items-center justify-between gap-2">
+        <!-- ブランド & 全体進捗バッジ -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-xs sm:text-sm shadow-sm shrink-0">
+            英→日
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight truncate text-slate-900 dark:text-white">
+              TOEIC 英→日＆多義語 一問一答単語カード
+            </h1>
+            <div class="flex items-center gap-2 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+              <span id="header-mastered-stat">習得: 0 / 25</span>
+              <span>•</span>
+              <span id="header-bookmark-stat" class="text-amber-600 dark:text-amber-400 font-semibold">★ 0語</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ダークモード切替 -->
+        <button
+          id="btn-dark-mode"
+          type="button"
+          aria-label="ダークモード切替"
+          title="テーマ切替"
+          class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors shrink-0"
+        >
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- メインタブナビゲーション -->
+      <nav class="mt-2.5 grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/90" aria-label="メインタブ">
+        <button
+          type="button"
+          data-tab="study"
+          class="nav-tab-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="M7 10h10M7 14h6"></path>
+          </svg>
+          <span>一問一答カード</span>
+        </button>
+        <button
+          type="button"
+          data-tab="manager"
+          class="nav-tab-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h10M19 15v6M16 18h6"></path>
+          </svg>
+          <span>単語一覧・一括追加</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== メインコンテンツ ==================== -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- ============================================================
+         TAB 1: 一問一答カード (Flashcard Study View)
+         ============================================================ -->
+    <section id="tab-study" class="space-y-4">
+
+      <!-- 1. トップコントロールバー（出題順・フィルター・頭文字） -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-3 sm:p-4 shadow-sm space-y-3">
+        <!-- 上段：出題順トグル & 再シャッフル(R) -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+            <button
+              type="button"
+              id="btn-order-shuffle"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm"
+            >
+              🔀 ランダム順 (シャッフル)
+            </button>
+            <button
+              type="button"
+              id="btn-order-sequential"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+            >
+              📋 登録順
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="btn-reshuffle"
+            title="現在のデッキを再シャッフル (R)"
+            class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors inline-flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path>
+            </svg>
+            <span>再シャッフル (R)</span>
+          </button>
+        </div>
+
+        <!-- 下段：デッキフィルター（すべて / ★ブックマークのみ / 未習得のみ） & 頭文字ドロップダウン -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-800">
+          <!-- デッキフィルタートグル -->
+          <div class="flex flex-wrap gap-1.5" id="study-filter-group">
+            <button
+              type="button"
+              data-filter="all"
+              class="study-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 bg-slate-900 dark:bg-indigo-600 text-white shadow-xs"
+            >
+              <span>すべて</span>
+              <span id="badge-filter-all" class="px-1.5 py-0.2 rounded-full text-[11px] bg-white/20">25</span>
+            </button>
+            <button
+              type="button"
+              data-filter="bookmarked"
+              class="study-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+            >
+              <span>★ ブックマーク(要復習)のみ</span>
+              <span id="badge-filter-bookmarked" class="px-1.5 py-0.2 rounded-full text-[11px] bg-amber-500/20 text-amber-700 dark:text-amber-300">0</span>
+            </button>
+            <button
+              type="button"
+              data-filter="unmastered"
+              class="study-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+            >
+              <span>未習得のみ</span>
+              <span id="badge-filter-unmastered" class="px-1.5 py-0.2 rounded-full text-[11px] bg-slate-500/15">25</span>
+            </button>
+          </div>
+
+          <!-- 頭文字フィルター (A-Z) -->
+          <div class="flex items-center gap-2 shrink-0">
+            <label for="select-initial-letter" class="sr-only">頭文字フィルター</label>
+            <select
+              id="select-initial-letter"
+              class="w-full sm:w-auto text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+              <option value="ALL">頭文字: すべて</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 進捗プログレスバー & カウンター -->
+      <div id="study-progress-section" class="space-y-1.5 px-0.5">
+        <div class="flex items-center justify-between gap-2 text-xs font-bold">
+          <div class="flex items-center gap-2">
+            <span id="study-counter-text" class="text-slate-700 dark:text-slate-200">1 / 25 語</span>
+            <span id="study-mode-badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+              🔀 ランダム
+            </span>
+          </div>
+          <span id="study-session-tally" class="text-slate-500 dark:text-slate-400 font-medium">
+            覚えた 0 / ★要復習 0
+          </span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div
+            id="study-progress-bar"
+            class="h-full bg-indigo-600 dark:bg-indigo-500 rounded-full transition-all duration-300"
+            style="width: 4%"
+          ></div>
+        </div>
+      </div>
+
+      <!-- 3. フラッシュカード本体ステージ -->
+      <div id="study-card-stage" class="space-y-4">
+        <div class="flip-perspective">
+          <div
+            id="flashcard-inner"
+            role="button"
+            tabindex="0"
+            aria-label="単語カード（タップまたはSpace/Enterでめくる）"
+            class="flip-inner cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-3xl"
+          >
+            <!-- ==================== 【表面】英語 ==================== -->
+            <div class="flip-face bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-md hover:shadow-lg transition-shadow p-5 sm:p-8 min-h-[260px] sm:min-h-[310px] flex flex-col justify-between">
+              <!-- カード上部バー：品詞ヒントトグル / 音声🔊 / ブックマーク★ -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <button
+                    type="button"
+                    id="btn-toggle-pos-hint"
+                    class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+                  >
+                    品詞ヒント: OFF
+                  </button>
+                  <span
+                    id="front-pos-badge"
+                    class="hidden px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300"
+                  >
+                    動
+                  </span>
+                  <span
+                    id="front-mastered-pill"
+                    class="hidden px-2 py-1 rounded-lg text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300"
+                  >
+                    ✓ 習得済
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    id="btn-speak-front"
+                    title="英語音声を再生 (S)"
+                    aria-label="英語音声を再生"
+                    class="p-2.5 rounded-xl bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors text-base leading-none"
+                  >
+                    🔊
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-star-front"
+                    title="ブックマーク切替 (B)"
+                    aria-label="ブックマーク切替"
+                    class="p-2.5 rounded-xl bg-slate-100 hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-amber-950/50 transition-colors"
+                  >
+                    <span id="star-icon-front" class="text-xl leading-none text-slate-400">☆</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- カード中央：英単語・熟語 -->
+              <div class="my-6 text-center px-2">
+                <p
+                  id="front-word-text"
+                  class="font-en text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white break-words leading-tight"
+                >
+                  accommodate
+                </p>
+              </div>
+
+              <!-- カード下部：めくりガイド -->
+              <div class="flex items-center justify-between text-xs text-slate-400 dark:text-slate-500">
+                <span id="front-poly-indicator" class="font-medium text-purple-600 dark:text-purple-400">
+                  多義語 (2意味)
+                </span>
+                <span class="font-semibold text-indigo-600 dark:text-indigo-400">
+                  タップ / Space でめくる ↻
+                </span>
+              </div>
+            </div>
+
+            <!-- ==================== 【裏面】日本語の意味（多義語対応） ==================== -->
+            <div class="flip-face flip-back bg-white dark:bg-slate-900 rounded-3xl border-2 border-indigo-500/40 shadow-md p-5 sm:p-8 min-h-[260px] sm:min-h-[310px] flex flex-col justify-between">
+              <!-- 裏面上部：英単語 + 品詞バッジ + 🔊 + ★ -->
+              <div class="flex items-start justify-between gap-2 pb-3.5 border-b border-slate-100 dark:border-slate-800">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h2
+                      id="back-word-text"
+                      class="font-en text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white break-words"
+                    >
+                      accommodate
+                    </h2>
+                    <div id="back-pos-badges" class="flex flex-wrap items-center gap-1">
+                      <!-- JSで品詞バッジを描画 -->
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    id="btn-speak-back"
+                    title="英語音声を再生 (S)"
+                    aria-label="英語音声を再生"
+                    class="p-2.5 rounded-xl bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors text-base leading-none"
+                  >
+                    🔊
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-star-back"
+                    title="ブックマーク切替 (B)"
+                    aria-label="ブックマーク切替"
+                    class="p-2.5 rounded-xl bg-slate-100 hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-amber-950/50 transition-colors"
+                  >
+                    <span id="star-icon-back" class="text-xl leading-none text-slate-400">☆</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 裏面中央：多義語の番号付き意味リスト（① ..., ② ..., ③ ...） -->
+              <div id="back-meanings-list" class="my-5 flex-1 flex flex-col justify-center">
+                <!-- JSで動的に描画 -->
+              </div>
+
+              <!-- 裏面下部ヒント -->
+              <div class="flex items-center justify-between text-xs text-slate-400 dark:text-slate-500 pt-2.5 border-t border-slate-100 dark:border-slate-800">
+                <span>下のボタンで判定して次へ</span>
+                <span>タップで表面へ戻る ↺</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. カード下部の操作ボタン領域 -->
+        <div class="space-y-2.5">
+          <!-- 未フリップ時：「答えを見る」ボタン -->
+          <div id="unflipped-action-bar">
+            <button
+              type="button"
+              id="btn-reveal-answer"
+              class="w-full py-4 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-sm shadow-indigo-600/20 transition-all"
+            >
+              答えを見る (Space / Enter)
+            </button>
+          </div>
+
+          <!-- フリップ時表示：「要復習 (★つけて次へ)」 & 「覚えた (次へ)」 -->
+          <div id="flipped-action-bar" class="hidden grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              id="btn-mark-review"
+              class="py-4 px-3 sm:px-5 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-sm shadow-amber-500/20 transition-all flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2"
+            >
+              <span class="text-base sm:text-lg leading-none">★ 要復習</span>
+              <span class="text-xs font-semibold opacity-95">(★つけて次へ)</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-mark-mastered"
+              class="py-4 px-3 sm:px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-sm shadow-emerald-600/20 transition-all flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2"
+            >
+              <span class="text-base sm:text-lg leading-none">✓ 覚えた</span>
+              <span class="text-xs font-semibold opacity-95">(次へ)</span>
+            </button>
+          </div>
+
+          <!-- デスクトップ向けキーボードショートカット凡例 -->
+          <div class="hidden sm:flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pt-1 text-[11px] text-slate-400 dark:text-slate-500">
+            <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono">Space</kbd> めくる</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono">←</kbd>/<kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono">1</kbd> 要復習★</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono">→</kbd>/<kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono">2</kbd> 覚えた</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono">B</kbd> ★切替</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono">R</kbd> シャッフル</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono">S</kbd> 音声</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 該当単語ゼロ時のエンプティステート -->
+      <div id="study-empty-state" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-4 shadow-sm">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-2xl">
+          ✨
+        </div>
+        <div class="space-y-1">
+          <h3 id="empty-title" class="text-lg font-bold text-slate-900 dark:text-white">
+            該当する単語がありません
+          </h3>
+          <p id="empty-desc" class="text-sm text-slate-500 dark:text-slate-400">
+            フィルター条件を変更するか、「すべて」に戻してください。
+          </p>
+        </div>
+        <button
+          type="button"
+          id="btn-empty-reset"
+          class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition-colors"
+        >
+          フィルターを「すべて」に戻す
+        </button>
+      </div>
+
+      <!-- 6. 1周完了サマリー画面 (End-of-Round Summary Screen) -->
+      <div id="study-summary-state" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 text-center space-y-6 shadow-md">
+        <div class="space-y-2">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-3xl">
+            🎉
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+            1周完了！お疲れさまでした
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            今回の周回結果サマリー
+          </p>
+        </div>
+
+        <!-- セッション統計（正解率・覚えた語数・★要復習語数） -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-lg mx-auto">
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/50">
+            <div class="text-[11px] font-bold text-indigo-700 dark:text-indigo-300">正解率</div>
+            <div id="summary-accuracy" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">
+              0%
+            </div>
+          </div>
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/50">
+            <div class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">覚えた語数</div>
+            <div id="summary-mastered-count" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">
+              0語
+            </div>
+          </div>
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/50">
+            <div class="text-[11px] font-bold text-amber-700 dark:text-amber-300">★要復習語数</div>
+            <div id="summary-starred-count" class="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 mt-1">
+              0語
+            </div>
+          </div>
+        </div>
+
+        <!-- メインCTA & サブボタン -->
+        <div class="space-y-3 max-w-md mx-auto">
+          <button
+            type="button"
+            id="btn-cta-review-starred"
+            class="w-full py-4 px-5 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-md shadow-amber-500/25 transition-all"
+          >
+            ★ ブックマークした <span id="cta-starred-num">0</span> 語をランダムで今すぐ復習する
+          </button>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              id="btn-summary-reshuffle-all"
+              class="py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition-colors"
+            >
+              全単語をもう一度シャッフルして周回
+            </button>
+            <button
+              type="button"
+              id="btn-summary-clear-stars"
+              class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold transition-colors"
+            >
+              ★をすべて解除
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 2: 単語一覧・一括追加 (Vocabulary Manager & Easy Bulk Importer)
+         ============================================================ -->
+    <section id="tab-manager" class="hidden space-y-6">
+
+      <!-- 1. かんたん一括追加 (Easy Bulk Importer) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="space-y-1">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+            単語の一括追加（テキスト / TSV / JSON対応）
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            1行に1単語ずつ貼り付けるだけで登録できます。<code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">/</code> や <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">;</code> で区切った意味は自動的に <span class="font-bold text-indigo-600 dark:text-indigo-400">① ② ③</span> の多義語形式へ変換されます。
+          </p>
+        </div>
+
+        <!-- 入力フォーマット例 -->
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-xs text-slate-600 dark:text-slate-300 space-y-1">
+          <div class="font-bold text-slate-800 dark:text-slate-100">入力例（どの形式でもOK）：</div>
+          <div class="font-mono text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 space-y-0.5">
+            <div>• パイプ区切り: <span class="text-indigo-600 dark:text-indigo-400">candidate | 候補者 / 志願者</span></div>
+            <div>• 品詞付き: <span class="text-indigo-600 dark:text-indigo-400">contract | 名/動 | 契約書 / 収縮する / 契約を結ぶ</span></div>
+            <div>• スプレッドシート/OCRのタブ区切り(TSV) や JSON配列にも対応</div>
+          </div>
+        </div>
+
+        <!-- 重複処理オプション -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <label for="select-duplicate-policy" class="text-xs font-bold text-slate-700 dark:text-slate-300">
+            重複する英単語が既に存在する場合の処理:
+          </label>
+          <select
+            id="select-duplicate-policy"
+            class="text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <option value="skip">重複する単語はスキップ</option>
+            <option value="overwrite">意味を上書き更新</option>
+          </select>
+        </div>
+
+        <!-- 貼り付けエリア -->
+        <textarea
+          id="bulk-import-input"
+          rows="5"
+          placeholder="ここに単語リストを貼り付けてください&#10;例:&#10;candidate | 候補者 / 志願者&#10;confirm | 確認する / 確定させる&#10;deadline | 締め切り / 期限"
+          class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-mono text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        ></textarea>
+
+        <!-- 一括追加ボタン & JSONバックアップボタン -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <button
+            type="button"
+            id="btn-run-bulk-import"
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors"
+          >
+            ＋ デッキに一括追加する
+          </button>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="btn-json-export"
+              class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors"
+            >
+              ⬇ JSONエクスポート
+            </button>
+            <label class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors cursor-pointer">
+              ⬆ JSONインポート
+              <input type="file" id="file-json-import" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 登録単語一覧・検索・フィルター -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+            登録単語一覧 (<span id="manager-total-count">25</span>語)
+          </h2>
+          <button
+            type="button"
+            id="btn-reset-starter-deck"
+            class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline"
+          >
+            初期25語デッキに戻す
+          </button>
+        </div>
+
+        <!-- 検索ボックス -->
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="text"
+            id="manager-search-input"
+            placeholder="英単語・日本語の意味・品詞で検索..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <button
+            type="button"
+            id="btn-clear-manager-search"
+            aria-label="検索をクリア"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 dark:hover:text-white"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- ステータスフィルター & 頭文字フィルター -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex flex-wrap gap-1.5" id="manager-filter-pills">
+            <button type="button" data-mfilter="all" class="mfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">
+              すべて
+            </button>
+            <button type="button" data-mfilter="bookmarked" class="mfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              ★ ブックマーク
+            </button>
+            <button type="button" data-mfilter="unmastered" class="mfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              未習得
+            </button>
+            <button type="button" data-mfilter="mastered" class="mfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              習得済み
+            </button>
+          </div>
+
+          <select
+            id="manager-letter-select"
+            class="text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <option value="ALL">頭文字: すべて</option>
+          </select>
+        </div>
+
+        <div class="text-xs text-slate-500 dark:text-slate-400">
+          表示件数: <span id="manager-filtered-count" class="font-bold text-slate-700 dark:text-slate-200">25</span> 語
+        </div>
+
+        <!-- 単語カード一覧 -->
+        <div id="manager-word-list" class="divide-y divide-slate-100 dark:divide-slate-800 border-t border-slate-100 dark:border-slate-800">
+          <!-- JSで動的に描画 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== カスタム確認モーダル（alert/confirm不使用） ==================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-sm w-full p-5 sm:p-6 shadow-xl space-y-4">
+      <h3 id="modal-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">確認</h3>
+      <p id="modal-body" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button
+          type="button"
+          id="modal-btn-cancel"
+          class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold"
+        >
+          キャンセル
+        </button>
+        <button
+          type="button"
+          id="modal-btn-ok"
+          class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold"
+        >
+          実行する
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== トースト通知コンテナ ==================== -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-max max-w-[92vw]"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 初期サンプルデッキ：TOEIC頻出多義語 25語
+    // =========================================================================
+    const STARTER_DECK = [
+      {
+        en: 'accommodate',
+        pos: '動',
+        ja: '①（人・人数を）収容する、泊める ②（要望・条件などに）応じる、便宜を図る',
+      },
+      {
+        en: 'account',
+        pos: '名/動',
+        ja: '①口座 ②説明、報告 ③取引先、顧客 ④（account for）割合を占める／説明する',
+      },
+      {
+        en: 'address',
+        pos: '名/動',
+        ja: '①住所 ②演説、挨拶 ③（問題・課題に）対処する、取り組む ④（人に）話しかける',
+      },
+      {
+        en: 'appreciate',
+        pos: '動',
+        ja: '①〜に感謝する ②〜の良さを認める、高く評価する ③（価値・価格が）上がる',
+      },
+      {
+        en: 'balance',
+        pos: '名/動',
+        ja: '①残高、差額 ②バランス、均衡 ③バランスを取る、釣り合わせる',
+      },
+      {
+        en: 'board',
+        pos: '名/動',
+        ja: '①役員会、委員会 ②板、掲示板 ③（飛行機・列車・船に）搭乗する、乗車する',
+      },
+      {
+        en: 'charge',
+        pos: '名/動',
+        ja: '①料金、費用 ②責任、管理（in charge of） ③（料金を）請求する ④充電する ⑤告発する',
+      },
+      {
+        en: 'cover',
+        pos: '動/名',
+        ja: '①〜を覆う ②（費用・損害を）まかなう、補償する ③（範囲・話題を）扱う、網羅する ④表紙、カバー',
+      },
+      {
+        en: 'critical',
+        pos: '形',
+        ja: '①極めて重要な、決定的な ②批判的な、批評の ③危機的な、重大な',
+      },
+      {
+        en: 'current',
+        pos: '形/名',
+        ja: '①現在の、現行の ②流通している、最新の ③流れ（潮流・気流・電流）',
+      },
+      {
+        en: 'develop',
+        pos: '動',
+        ja: '①開発する、発展させる ②（土地を）開発する ③（問題・症状が）生じる、現れる ④現像する',
+      },
+      {
+        en: 'engage',
+        pos: '動',
+        ja: '①（活動・事業に）従事する、参加する（engage in） ②（注意・関心を）引きつける ③（人を）雇う、契約する',
+      },
+      {
+        en: 'executive',
+        pos: '名/形',
+        ja: '①重役、幹部、役員 ②経営上の、実行力のある ③高級な、エグゼクティブ向けの',
+      },
+      {
+        en: 'facility',
+        pos: '名',
+        ja: '①施設、設備（多くは複数形 facilities） ②（工場などの）事業所、機関 ③（言語などの）才能、器用さ',
+      },
+      {
+        en: 'figure',
+        pos: '名/動',
+        ja: '①数字、数値 ②人物、重要人物 ③図表、姿 ④（figure out）理解する、解決する',
+      },
+      {
+        en: 'flat',
+        pos: '形/副/名',
+        ja: '①平らな、平坦な ②一律の、定額の（flat rate） ③パンクした ④アパート（英）',
+      },
+      {
+        en: 'issue',
+        pos: '名/動',
+        ja: '①問題、課題、論点 ②（雑誌などの）号、発行物 ③（証明書・許可証を）発行する、支給する',
+      },
+      {
+        en: 'maintain',
+        pos: '動',
+        ja: '①〜を維持する、保つ ②（建物・機械を）整備する、点検する ③〜と主張する',
+      },
+      {
+        en: 'observe',
+        pos: '動',
+        ja: '①〜を観察する、気づく ②（規則・法律・習慣を）守る、遵守する ③〜と述べる、発言する',
+      },
+      {
+        en: 'order',
+        pos: '名/動',
+        ja: '①注文、発注 ②順序、順番 ③命令、指示 ④秩序、整頓（out of order＝故障中） ⑤〜を注文する、命じる',
+      },
+      {
+        en: 'policy',
+        pos: '名',
+        ja: '①方針、政策、規定 ②保険証券、保険契約',
+      },
+      {
+        en: 'present',
+        pos: '形/名/動',
+        ja: '①出席している、存在する ②現在の ③贈り物、現在 ④（資料・意見を）提示する、発表する ⑤贈呈する',
+      },
+      {
+        en: 'reserve',
+        pos: '動/名',
+        ja: '①〜を予約する ②（権利・席などを）取っておく、留保する ③予備、蓄え ④自然保護区',
+      },
+      {
+        en: 'run',
+        pos: '動/名',
+        ja: '①走る ②（会社・店・システムを）経営する、運営する ③（バス・列車が）運行する ④（期間・契約が）続く ⑤連続、上演期間',
+      },
+      {
+        en: 'subject',
+        pos: '名/形/動',
+        ja: '①主題、テーマ、科目 ②対象、被験者 ③（be subject to）〜を受けやすい、〜を条件とする ④〜をさらす、受けさせる',
+      },
+    ];
+
+    const CIRCLED_NUMS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩'];
+    const STORAGE_KEY = 'toeic_en_ja_polysemy_v2';
+
+    // =========================================================================
+    // 2. アプリケーション状態管理
+    // =========================================================================
+    const state = {
+      words: [], // { id, en, pos, ja, bookmarked, mastered }
+      settings: {
+        darkMode: false,
+        showPosHint: false,
+      },
+      ui: {
+        activeTab: 'study', // 'study' | 'manager'
+        orderMode: 'shuffle', // 'shuffle' (default active) | 'sequential'
+        deckFilter: 'all', // 'all' | 'bookmarked' | 'unmastered'
+        initialLetter: 'ALL', // 'ALL' | 'A'..'Z'
+        managerFilter: 'all', // 'all' | 'bookmarked' | 'unmastered' | 'mastered'
+        managerLetter: 'ALL',
+        managerSearch: '',
+      },
+      session: {
+        deckIds: [],
+        currentIndex: 0,
+        isFlipped: false,
+        masteredCount: 0,
+        reviewCount: 0,
+        isSummary: false,
+      },
+    };
+
+    // =========================================================================
+    // 3. ユーティリティ関数
+    // =========================================================================
+    function createWordId(en, index) {
+      return 'card_' + en.toLowerCase().replace(/[^a-z0-9]+/g, '_') + '_' + index + '_' + Math.random().toString(36).slice(2, 6);
+    }
+
+    // Fisher-Yates シャッフルアルゴリズム
+    function fisherYatesShuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // 英単語の頭文字（A-Z）を取得
+    function getInitialLetter(en) {
+      if (!en) return '';
+      const match = en.trim().toUpperCase().match(/[A-Z]/);
+      return match ? match[0] : '';
+    }
+
+    // 多義語の意味数を取得
+    function countMeanings(ja) {
+      if (!ja) return 1;
+      const matches = ja.match(/[①②③④⑤⑥⑦⑧⑨⑩]/g);
+      return matches ? matches.length : 1;
+    }
+
+    // `/` や `;` 区切りの日本語を ①, ②, ③ の番号付き多義語形式へ自動変換
+    function normalizePolysemousJapanese(rawJa) {
+      const trimmed = String(rawJa || '').trim();
+      if (!trimmed) return '';
+      // すでに丸数字が含まれている場合はそのまま整形して返す
+      if (/[①②③④⑤⑥⑦⑧⑨⑩]/.test(trimmed)) {
+        return trimmed;
+      }
+      // 半角/全角スラッシュまたはセミコロンで分割
+      const parts = trimmed
+        .split(/\s*[\/／;；]\s*/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      if (parts.length <= 1) {
+        return trimmed;
+      }
+      return parts
+        .map((part, idx) => `${CIRCLED_NUMS[idx] || `(${idx + 1})`}${part}`)
+        .join(' ');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // 4. LocalStorage 永続化
+    // =========================================================================
+    function initStarterDeck() {
+      state.words = STARTER_DECK.map((w, idx) => ({
+        id: createWordId(w.en, idx),
+        en: w.en,
+        pos: w.pos,
+        ja: w.ja,
+        bookmarked: false,
+        mastered: false,
+      }));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.words) && parsed.words.length > 0) {
+            state.words = parsed.words.map((w, idx) => ({
+              id: w.id || createWordId(w.en, idx),
+              en: String(w.en || '').trim(),
+              pos: String(w.pos || '').trim(),
+              ja: normalizePolysemousJapanese(w.ja),
+              bookmarked: Boolean(w.bookmarked),
+              mastered: Boolean(w.mastered),
+            }));
+          } else {
+            initStarterDeck();
+          }
+          if (parsed.settings) {
+            state.settings = { ...state.settings, ...parsed.settings };
+          }
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          state.settings.darkMode = prefersDark;
+          initStarterDeck();
+          saveState();
+        }
+      } catch (e) {
+        console.error('Failed to load from localStorage:', e);
+        initStarterDeck();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            words: state.words,
+            settings: state.settings,
+          })
+        );
+      } catch (e) {
+        console.error('Failed to save to localStorage:', e);
+        showToast('ブラウザへの保存に失敗しました', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 5. UIフィードバック（トースト、モーダル、音声、テーマ）
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colorClass =
+        type === 'error'
+          ? 'bg-rose-600 text-white'
+          : type === 'success'
+          ? 'bg-emerald-600 text-white'
+          : 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900';
+
+      toast.className = `toast-enter px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-lg ${colorClass}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.2s ease';
+        setTimeout(() => toast.remove(), 220);
+      }, 2400);
+    }
+
+    function showConfirmModal(title, bodyText, confirmBtnText, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = bodyText;
+      const okBtn = document.getElementById('modal-btn-ok');
+      const cancelBtn = document.getElementById('modal-btn-cancel');
+      okBtn.textContent = confirmBtnText;
+
+      modal.classList.remove('hidden');
+
+      const close = () => {
+        modal.classList.add('hidden');
+        okBtn.onclick = null;
+        cancelBtn.onclick = null;
+      };
+
+      cancelBtn.onclick = close;
+      okBtn.onclick = () => {
+        close();
+        if (onConfirm) onConfirm();
+      };
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.settings.darkMode);
+    }
+
+    function speakWord(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('お使いのブラウザは音声再生に対応していません', 'error');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.95;
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {
+        console.error('SpeechSynthesis error:', e);
+      }
+    }
+
+    // =========================================================================
+    // 6. 頭文字ドロップダウン & 各種バッジ更新
+    // =========================================================================
+    function populateLetterDropdowns() {
+      const studySelect = document.getElementById('select-initial-letter');
+      const managerSelect = document.getElementById('manager-letter-select');
+
+      const prevStudyLetter = state.ui.initialLetter;
+      const prevManagerLetter = state.ui.managerLetter;
+
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+      const counts = {};
+      letters.forEach((ch) => (counts[ch] = 0));
+      state.words.forEach((w) => {
+        const ch = getInitialLetter(w.en);
+        if (counts[ch] !== undefined) counts[ch] += 1;
+      });
+
+      studySelect.innerHTML = `<option value="ALL">頭文字: すべて (${state.words.length}語)</option>`;
+      managerSelect.innerHTML = `<option value="ALL">頭文字: すべて (${state.words.length}語)</option>`;
+
+      letters.forEach((ch) => {
+        const opt1 = document.createElement('option');
+        opt1.value = ch;
+        opt1.textContent = `頭文字: ${ch} (${counts[ch]}語)`;
+        studySelect.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = ch;
+        opt2.textContent = `頭文字: ${ch} (${counts[ch]}語)`;
+        managerSelect.appendChild(opt2);
+      });
+
+      studySelect.value = prevStudyLetter;
+      managerSelect.value = prevManagerLetter;
+    }
+
+    function updateCountersAndBadges() {
+      const total = state.words.length;
+      const mastered = state.words.filter((w) => w.mastered).length;
+      const bookmarked = state.words.filter((w) => w.bookmarked).length;
+
+      document.getElementById('header-mastered-stat').textContent = `習得: ${mastered} / ${total}`;
+      document.getElementById('header-bookmark-stat').textContent = `★ ${bookmarked}語`;
+      document.getElementById('manager-total-count').textContent = total;
+
+      // 頭文字フィルター適用後の件数を各デッキフィルターピルに表示
+      const letterScoped =
+        state.ui.initialLetter === 'ALL'
+          ? state.words
+          : state.words.filter((w) => getInitialLetter(w.en) === state.ui.initialLetter);
+
+      document.getElementById('badge-filter-all').textContent = letterScoped.length;
+      document.getElementById('badge-filter-bookmarked').textContent = letterScoped.filter((w) => w.bookmarked).length;
+      document.getElementById('badge-filter-unmastered').textContent = letterScoped.filter((w) => !w.mastered).length;
+    }
+
+    // =========================================================================
+    // 7. 一問一答カード（Study View）ロジック
+    // =========================================================================
+    function getFilteredStudyWords() {
+      let list =
+        state.ui.initialLetter === 'ALL'
+          ? [...state.words]
+          : state.words.filter((w) => getInitialLetter(w.en) === state.ui.initialLetter);
+
+      if (state.ui.deckFilter === 'bookmarked') {
+        list = list.filter((w) => w.bookmarked);
+      } else if (state.ui.deckFilter === 'unmastered') {
+        list = list.filter((w) => !w.mastered);
+      }
+      return list;
+    }
+
+    function startStudyRound(scrollTop = false) {
+      updateCountersAndBadges();
+      const filtered = getFilteredStudyWords();
+      const ordered =
+        state.ui.orderMode === 'shuffle' ? fisherYatesShuffle(filtered) : filtered;
+
+      state.session.deckIds = ordered.map((w) => w.id);
+      state.session.currentIndex = 0;
+      state.session.isFlipped = false;
+      state.session.masteredCount = 0;
+      state.session.reviewCount = 0;
+      state.session.isSummary = false;
+
+      setFlipStateImmediate(false);
+      renderStudyView();
+
+      if (scrollTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function setFlipStateImmediate(flipped) {
+      const inner = document.getElementById('flashcard-inner');
+      inner.style.transition = 'none';
+      state.session.isFlipped = flipped;
+      inner.classList.toggle('is-flipped', flipped);
+      void inner.offsetWidth;
+      inner.style.transition = '';
+      syncActionButtonsVisibility();
+    }
+
+    function flipCurrentCard() {
+      if (state.session.isSummary || state.session.deckIds.length === 0) return;
+      state.session.isFlipped = !state.session.isFlipped;
+      document.getElementById('flashcard-inner').classList.toggle('is-flipped', state.session.isFlipped);
+      syncActionButtonsVisibility();
+    }
+
+    function syncActionButtonsVisibility() {
+      const unflippedBar = document.getElementById('unflipped-action-bar');
+      const flippedBar = document.getElementById('flipped-action-bar');
+      if (state.session.isFlipped) {
+        unflippedBar.classList.add('hidden');
+        flippedBar.classList.remove('hidden');
+      } else {
+        unflippedBar.classList.remove('hidden');
+        flippedBar.classList.add('hidden');
+      }
+    }
+
+    function renderFormattedMeanings(container, jaText) {
+      container.innerHTML = '';
+      const hasCircledNumbers = /[①②③④⑤⑥⑦⑧⑨⑩]/.test(jaText);
+
+      if (hasCircledNumbers) {
+        const segments = jaText
+          .split(/(?=[①②③④⑤⑥⑦⑧⑨⑩])/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'space-y-2.5 text-left';
+
+        segments.forEach((seg) => {
+          const badgeChar = seg.charAt(0);
+          const meaningBody = seg.slice(1).trim();
+
+          const row = document.createElement('div');
+          row.className =
+            'flex items-start gap-2.5 p-2.5 sm:p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/70';
+
+          const badge = document.createElement('span');
+          badge.className =
+            'shrink-0 w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs font-extrabold flex items-center justify-center mt-0.5';
+          badge.textContent = badgeChar;
+
+          const text = document.createElement('span');
+          text.className = 'font-jp text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100 leading-snug';
+          text.textContent = meaningBody || seg;
+
+          row.appendChild(badge);
+          row.appendChild(text);
+          wrapper.appendChild(row);
+        });
+
+        container.appendChild(wrapper);
+      } else {
+        const p = document.createElement('p');
+        p.className =
+          'font-jp text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100 text-center leading-relaxed px-2';
+        p.textContent = jaText;
+        container.appendChild(p);
+      }
+    }
+
+    function renderPosBadges(container, posStr) {
+      container.innerHTML = '';
+      if (!posStr) return;
+      const parts = posStr
+        .split(/[\/／,、・]/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      parts.forEach((p) => {
+        const span = document.createElement('span');
+        span.className =
+          'px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300';
+        span.textContent = p;
+        container.appendChild(span);
+      });
+    }
+
+    function updateStarIcons(isBookmarked) {
+      const frontStar = document.getElementById('star-icon-front');
+      const backStar = document.getElementById('star-icon-back');
+      frontStar.textContent = isBookmarked ? '★' : '☆';
+      frontStar.className = `text-xl leading-none ${isBookmarked ? 'text-amber-500' : 'text-slate-400'}`;
+      backStar.textContent = isBookmarked ? '★' : '☆';
+      backStar.className = `text-xl leading-none ${isBookmarked ? 'text-amber-500' : 'text-slate-400'}`;
+    }
+
+    function renderStudyView() {
+      updateCountersAndBadges();
+
+      // 出題順トグルの見た目更新
+      const btnShuffle = document.getElementById('btn-order-shuffle');
+      const btnSequential = document.getElementById('btn-order-sequential');
+      if (state.ui.orderMode === 'shuffle') {
+        btnShuffle.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm';
+        btnSequential.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+      } else {
+        btnSequential.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm';
+        btnShuffle.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+      }
+
+      // デッキフィルターピルの見た目更新
+      document.querySelectorAll('.study-filter-btn').forEach((btn) => {
+        const active = btn.dataset.filter === state.ui.deckFilter;
+        btn.className = active
+          ? 'study-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 bg-slate-900 dark:bg-indigo-600 text-white shadow-xs'
+          : 'study-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+      });
+
+      const progressSec = document.getElementById('study-progress-section');
+      const cardStage = document.getElementById('study-card-stage');
+      const emptyState = document.getElementById('study-empty-state');
+      const summaryState = document.getElementById('study-summary-state');
+
+      // ケース1: デッキが0件
+      if (state.session.deckIds.length === 0) {
+        progressSec.classList.add('hidden');
+        cardStage.classList.add('hidden');
+        summaryState.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+
+        const titleEl = document.getElementById('empty-title');
+        const descEl = document.getElementById('empty-desc');
+        if (state.ui.deckFilter === 'bookmarked') {
+          titleEl.textContent = '★ ブックマークされた単語はありません';
+          descEl.textContent = 'カードで「要復習 (★つけて次へ)」を押すか、☆をタップするとここに集まります。';
+        } else if (state.ui.deckFilter === 'unmastered') {
+          titleEl.textContent = '未習得の単語はありません！';
+          descEl.textContent = '選択した条件の単語はすべて習得済みです。';
+        } else {
+          titleEl.textContent = '該当する単語がありません';
+          descEl.textContent = '頭文字フィルターやデッキフィルターを変更してお試しください。';
+        }
+        return;
+      }
+
+      // ケース2: 1周完了サマリー画面
+      if (state.session.isSummary) {
+        progressSec.classList.remove('hidden');
+        cardStage.classList.add('hidden');
+        emptyState.classList.add('hidden');
+        summaryState.classList.remove('hidden');
+
+        const totalInRound = state.session.deckIds.length;
+        const accuracy = totalInRound > 0 ? Math.round((state.session.masteredCount / totalInRound) * 100) : 0;
+        const totalStarred = state.words.filter((w) => w.bookmarked).length;
+
+        document.getElementById('study-counter-text').textContent = `完了 (${totalInRound} / ${totalInRound} 語)`;
+        document.getElementById('study-progress-bar').style.width = '100%';
+
+        document.getElementById('summary-accuracy').textContent = `${accuracy}%`;
+        document.getElementById('summary-mastered-count').textContent = `${state.session.masteredCount}語`;
+        document.getElementById('summary-starred-count').textContent = `${totalStarred}語`;
+        document.getElementById('cta-starred-num').textContent = totalStarred;
+
+        const ctaBtn = document.getElementById('btn-cta-review-starred');
+        ctaBtn.classList.toggle('hidden', totalStarred === 0);
+        return;
+      }
+
+      // ケース3: 通常カード表示
+      emptyState.classList.add('hidden');
+      summaryState.classList.add('hidden');
+      progressSec.classList.remove('hidden');
+      cardStage.classList.remove('hidden');
+
+      const total = state.session.deckIds.length;
+      const idx = state.session.currentIndex;
+      const currentWord = state.words.find((w) => w.id === state.session.deckIds[idx]);
+      if (!currentWord) return;
+
+      // 進捗バー & モードバッジ
+      document.getElementById('study-counter-text').textContent = `${idx + 1} / ${total} 語`;
+      document.getElementById('study-mode-badge').textContent =
+        state.ui.orderMode === 'shuffle' ? '🔀 ランダム' : '📋 登録順';
+      document.getElementById('study-session-tally').textContent =
+        `覚えた ${state.session.masteredCount} / ★要復習 ${state.session.reviewCount}`;
+
+      const progressPct = Math.max(3, Math.round(((idx + 1) / total) * 100));
+      document.getElementById('study-progress-bar').style.width = `${progressPct}%`;
+
+      // 表面の更新
+      document.getElementById('front-word-text').textContent = currentWord.en;
+
+      const posHintBtn = document.getElementById('btn-toggle-pos-hint');
+      const frontPosBadge = document.getElementById('front-pos-badge');
+      posHintBtn.textContent = state.settings.showPosHint ? '品詞ヒント: ON' : '品詞ヒント: OFF';
+      if (state.settings.showPosHint && currentWord.pos) {
+        frontPosBadge.textContent = currentWord.pos;
+        frontPosBadge.classList.remove('hidden');
+      } else {
+        frontPosBadge.classList.add('hidden');
+      }
+
+      document.getElementById('front-mastered-pill').classList.toggle('hidden', !currentWord.mastered);
+
+      const meaningCount = countMeanings(currentWord.ja);
+      const polyIndicator = document.getElementById('front-poly-indicator');
+      if (meaningCount >= 2) {
+        polyIndicator.textContent = `多義語 (${meaningCount}意味)`;
+        polyIndicator.classList.remove('hidden');
+      } else {
+        polyIndicator.textContent = '';
+        polyIndicator.classList.add('hidden');
+      }
+
+      // 裏面の更新
+      document.getElementById('back-word-text').textContent = currentWord.en;
+      renderPosBadges(document.getElementById('back-pos-badges'), currentWord.pos);
+      renderFormattedMeanings(document.getElementById('back-meanings-list'), currentWord.ja);
+
+      updateStarIcons(currentWord.bookmarked);
+      syncActionButtonsVisibility();
+    }
+
+    function toggleCurrentStar() {
+      if (state.session.isSummary || state.session.deckIds.length === 0) return;
+      const word = state.words.find((w) => w.id === state.session.deckIds[state.session.currentIndex]);
+      if (!word) return;
+
+      word.bookmarked = !word.bookmarked;
+      saveState();
+      updateStarIcons(word.bookmarked);
+      updateCountersAndBadges();
+      showToast(word.bookmarked ? `★「${word.en}」をブックマークしました` : `「${word.en}」の★を解除しました`);
+    }
+
+    function submitCardResult(resultType) {
+      // resultType: 'review' | 'mastered'
+      if (state.session.isSummary || state.session.deckIds.length === 0) return;
+      const word = state.words.find((w) => w.id === state.session.deckIds[state.session.currentIndex]);
+      if (!word) return;
+
+      if (resultType === 'review') {
+        word.bookmarked = true;
+        word.mastered = false;
+        state.session.reviewCount += 1;
+      } else if (resultType === 'mastered') {
+        word.mastered = true;
+        word.bookmarked = false;
+        state.session.masteredCount += 1;
+      }
+
+      saveState();
+      setFlipStateImmediate(false);
+
+      if (state.session.currentIndex + 1 < state.session.deckIds.length) {
+        state.session.currentIndex += 1;
+      } else {
+        state.session.isSummary = true;
+      }
+
+      renderStudyView();
+    }
+
+    // =========================================================================
+    // 8. 単語一覧・一括追加 (Vocabulary Manager & Bulk Importer)
+    // =========================================================================
+    function renderManagerList() {
+      const container = document.getElementById('manager-word-list');
+      const query = state.ui.managerSearch.trim().toLowerCase();
+
+      // フィルターピルのアクティブ表示
+      document.querySelectorAll('.mfilter-btn').forEach((btn) => {
+        const active = btn.dataset.mfilter === state.ui.managerFilter;
+        btn.className = active
+          ? 'mfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white'
+          : 'mfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+      });
+
+      let filtered = [...state.words];
+
+      if (state.ui.managerLetter !== 'ALL') {
+        filtered = filtered.filter((w) => getInitialLetter(w.en) === state.ui.managerLetter);
+      }
+
+      if (state.ui.managerFilter === 'bookmarked') {
+        filtered = filtered.filter((w) => w.bookmarked);
+      } else if (state.ui.managerFilter === 'unmastered') {
+        filtered = filtered.filter((w) => !w.mastered);
+      } else if (state.ui.managerFilter === 'mastered') {
+        filtered = filtered.filter((w) => w.mastered);
+      }
+
+      if (query) {
+        filtered = filtered.filter(
+          (w) =>
+            w.en.toLowerCase().includes(query) ||
+            w.ja.toLowerCase().includes(query) ||
+            w.pos.toLowerCase().includes(query)
+        );
+      }
+
+      document.getElementById('manager-filtered-count').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            条件に一致する単語が見つかりませんでした。
+          </div>
+        `;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+
+      filtered.forEach((word) => {
+        const row = document.createElement('div');
+        row.className = 'py-3.5 flex items-start justify-between gap-3';
+
+        const hasNumbers = /[①②③④⑤⑥⑦⑧⑨⑩]/.test(word.ja);
+        const meaningsHtml = hasNumbers
+          ? word.ja
+              .split(/(?=[①②③④⑤⑥⑦⑧⑨⑩])/)
+              .map((s) => s.trim())
+              .filter(Boolean)
+              .map((line) => `<div class="leading-snug">${escapeHtml(line)}</div>`)
+              .join('')
+          : `<div class="leading-snug">${escapeHtml(word.ja)}</div>`;
+
+        row.innerHTML = `
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-en text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">${escapeHtml(word.en)}</span>
+              ${word.pos ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">${escapeHtml(word.pos)}</span>` : ''}
+              ${word.mastered ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">✓ 習得済</span>` : ''}
+            </div>
+            <div class="font-jp text-xs sm:text-sm text-slate-700 dark:text-slate-300 space-y-0.5">
+              ${meaningsHtml}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              data-action="speak"
+              data-id="${word.id}"
+              title="音声を再生"
+              aria-label="音声を再生"
+              class="p-2 rounded-xl bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm transition-colors"
+            >
+              🔊
+            </button>
+            <button
+              type="button"
+              data-action="star"
+              data-id="${word.id}"
+              title="ブックマーク切替"
+              aria-label="ブックマーク切替"
+              class="p-2 rounded-xl bg-slate-100 hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-amber-950/50 transition-colors"
+            >
+              <span class="text-lg leading-none ${word.bookmarked ? 'text-amber-500' : 'text-slate-400'}">${word.bookmarked ? '★' : '☆'}</span>
+            </button>
+            <button
+              type="button"
+              data-action="delete"
+              data-id="${word.id}"
+              title="単語を削除"
+              aria-label="単語を削除"
+              class="p-2 rounded-xl bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 dark:hover:bg-rose-950/50 text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              </svg>
+            </button>
+          </div>
+        `;
+
+        frag.appendChild(row);
+      });
+
+      container.innerHTML = '';
+      container.appendChild(frag);
+    }
+
+    // バルクテキスト（パイプ区切り・TSV・JSON）のパース
+    function parseBulkVocabularyText(rawText) {
+      let cleaned = rawText.trim();
+      if (!cleaned) return [];
+
+      // Markdownコードフェンス除去
+      cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+
+      // 1. JSON配列の場合
+      if (cleaned.startsWith('[')) {
+        const parsed = JSON.parse(cleaned);
+        if (!Array.isArray(parsed)) {
+          throw new Error('JSONは配列形式 [...] で入力してください');
+        }
+        return parsed
+          .filter((item) => item && item.en && item.ja)
+          .map((item) => ({
+            en: String(item.en).trim(),
+            pos: String(item.pos || '').trim(),
+            ja: normalizePolysemousJapanese(item.ja),
+          }));
+      }
+
+      // 2. 1行ずつのテキスト（パイプ区切り `|` または タブ区切り TSV）
+      const lines = cleaned
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l && !l.startsWith('#') && !l.startsWith('//'));
+
+      const parsedItems = [];
+
+      lines.forEach((line) => {
+        if (line.includes('|')) {
+          const cols = line.split('|').map((c) => c.trim()).filter(Boolean);
+          if (cols.length === 2) {
+            // word | meaning1 / meaning2 / meaning3
+            parsedItems.push({
+              en: cols[0],
+              pos: '',
+              ja: normalizePolysemousJapanese(cols[1]),
+            });
+          } else if (cols.length >= 3) {
+            // word | pos | meaning1 / meaning2 ...
+            parsedItems.push({
+              en: cols[0],
+              pos: cols[1],
+              ja: normalizePolysemousJapanese(cols[2]),
+            });
+          }
+        } else if (line.includes('\t')) {
+          const cols = line.split('\t').map((c) => c.trim()).filter(Boolean);
+          if (cols.length === 2) {
+            // word \t meaning1 / meaning2
+            parsedItems.push({
+              en: cols[0],
+              pos: '',
+              ja: normalizePolysemousJapanese(cols[1]),
+            });
+          } else if (cols.length >= 3) {
+            // 品詞列か複数意味列かを判別
+            const secondIsPos = /^(名|動|形|副|前|接|熟|代|助|冠|間|[nvadjprepconj\.\/]+)$/i.test(cols[1]) && cols[1].length <= 8;
+            if (secondIsPos) {
+              parsedItems.push({
+                en: cols[0],
+                pos: cols[1],
+                ja: normalizePolysemousJapanese(cols.slice(2).join(' / ')),
+              });
+            } else {
+              // word \t meaning1 \t meaning2 \t meaning3
+              parsedItems.push({
+                en: cols[0],
+                pos: '',
+                ja: normalizePolysemousJapanese(cols.slice(1).join(' / ')),
+              });
+            }
+          }
+        }
+      });
+
+      if (parsedItems.length === 0) {
+        throw new Error('有効な行が読み取れませんでした。「英単語 | 意味1 / 意味2」の形式で入力してください。');
+      }
+
+      return parsedItems;
+    }
+
+    function executeBulkImport() {
+      const inputEl = document.getElementById('bulk-import-input');
+      const dupPolicy = document.getElementById('select-duplicate-policy').value; // 'skip' | 'overwrite'
+
+      try {
+        const items = parseBulkVocabularyText(inputEl.value);
+        let added = 0;
+        let updated = 0;
+        let skipped = 0;
+
+        items.forEach((item) => {
+          const existing = state.words.find((w) => w.en.toLowerCase() === item.en.toLowerCase());
+          if (existing) {
+            if (dupPolicy === 'overwrite') {
+              existing.ja = item.ja;
+              if (item.pos) existing.pos = item.pos;
+              updated += 1;
+            } else {
+              skipped += 1;
+            }
+          } else {
+            state.words.push({
+              id: createWordId(item.en, state.words.length),
+              en: item.en,
+              pos: item.pos,
+              ja: item.ja,
+              bookmarked: false,
+              mastered: false,
+            });
+            added += 1;
+          }
+        });
+
+        saveState();
+        populateLetterDropdowns();
+        updateCountersAndBadges();
+        renderManagerList();
+        startStudyRound(false);
+
+        inputEl.value = '';
+        showToast(`追加: ${added}語 / 上書き: ${updated}語 / スキップ: ${skipped}語`, 'success');
+      } catch (err) {
+        showToast(err.message || '一括追加の解析に失敗しました', 'error');
+      }
+    }
+
+    function exportDeckJson() {
+      const data = {
+        app: 'TOEIC 英→日＆多義語 一問一答単語カード',
+        exportedAt: new Date().toISOString(),
+        words: state.words,
+        settings: state.settings,
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `toeic_polysemy_deck_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('JSONバックアップファイルを書き出しました', 'success');
+    }
+
+    function importDeckJson(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const rawList = Array.isArray(parsed) ? parsed : parsed.words;
+          if (!Array.isArray(rawList) || rawList.length === 0) {
+            throw new Error('有効な単語データが含まれていません');
+          }
+
+          state.words = rawList
+            .filter((w) => w && w.en && w.ja)
+            .map((w, idx) => ({
+              id: w.id || createWordId(w.en, idx),
+              en: String(w.en).trim(),
+              pos: String(w.pos || '').trim(),
+              ja: normalizePolysemousJapanese(w.ja),
+              bookmarked: Boolean(w.bookmarked),
+              mastered: Boolean(w.mastered),
+            }));
+
+          if (parsed && parsed.settings) {
+            state.settings = { ...state.settings, ...parsed.settings };
+            applyTheme();
+          }
+
+          saveState();
+          populateLetterDropdowns();
+          updateCountersAndBadges();
+          renderManagerList();
+          startStudyRound(false);
+          showToast(`${state.words.length}語のデッキをインポートしました`, 'success');
+        } catch (err) {
+          showToast(err.message || 'JSONファイルの読み込みに失敗しました', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 9. タブ切替 & 全イベントバインド
+    // =========================================================================
+    function switchMainTab(tabName) {
+      state.ui.activeTab = tabName;
+
+      document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'nav-tab-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm'
+          : 'nav-tab-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+      });
+
+      document.getElementById('tab-study').classList.toggle('hidden', tabName !== 'study');
+      document.getElementById('tab-manager').classList.toggle('hidden', tabName !== 'manager');
+
+      if (tabName === 'manager') {
+        renderManagerList();
+      } else {
+        renderStudyView();
+      }
+    }
+
+    function bindAllEvents() {
+      // ダークモード切替
+      document.getElementById('btn-dark-mode').addEventListener('click', () => {
+        state.settings.darkMode = !state.settings.darkMode;
+        applyTheme();
+        saveState();
+      });
+
+      // メインタブ切替
+      document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchMainTab(btn.dataset.tab));
+      });
+
+      // 出題順トグル（ランダム順 vs 登録順）
+      document.getElementById('btn-order-shuffle').addEventListener('click', () => {
+        if (state.ui.orderMode === 'shuffle') return;
+        state.ui.orderMode = 'shuffle';
+        startStudyRound();
+      });
+      document.getElementById('btn-order-sequential').addEventListener('click', () => {
+        if (state.ui.orderMode === 'sequential') return;
+        state.ui.orderMode = 'sequential';
+        startStudyRound();
+      });
+
+      // 再シャッフル (R)
+      document.getElementById('btn-reshuffle').addEventListener('click', () => {
+        state.ui.orderMode = 'shuffle';
+        startStudyRound();
+        showToast('🔀 デッキをシャッフルしました');
+      });
+
+      // デッキフィルターピル
+      document.querySelectorAll('.study-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.ui.deckFilter = btn.dataset.filter;
+          startStudyRound();
+        });
+      });
+
+      // 頭文字フィルタードロップダウン
+      document.getElementById('select-initial-letter').addEventListener('change', (e) => {
+        state.ui.initialLetter = e.target.value;
+        startStudyRound();
+      });
+
+      // 品詞ヒントトグル
+      document.getElementById('btn-toggle-pos-hint').addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.settings.showPosHint = !state.settings.showPosHint;
+        saveState();
+        renderStudyView();
+      });
+
+      // カード表面・裏面のクリックでめくる
+      document.getElementById('flashcard-inner').addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        flipCurrentCard();
+      });
+
+      // 音声ボタン (🔊)
+      ['btn-speak-front', 'btn-speak-back'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          e.stopPropagation();
+          const word = state.words.find((w) => w.id === state.session.deckIds[state.session.currentIndex]);
+          if (word) speakWord(word.en);
+        });
+      });
+
+      // ブックマークボタン (★/☆)
+      ['btn-star-front', 'btn-star-back'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleCurrentStar();
+        });
+      });
+
+      // カード下部アクションボタン
+      document.getElementById('btn-reveal-answer').addEventListener('click', flipCurrentCard);
+      document.getElementById('btn-mark-review').addEventListener('click', () => submitCardResult('review'));
+      document.getElementById('btn-mark-mastered').addEventListener('click', () => submitCardResult('mastered'));
+
+      // エンプティステートのリセットボタン
+      document.getElementById('btn-empty-reset').addEventListener('click', () => {
+        state.ui.deckFilter = 'all';
+        state.ui.initialLetter = 'ALL';
+        document.getElementById('select-initial-letter').value = 'ALL';
+        startStudyRound();
+      });
+
+      // サマリー画面のCTA & サブボタン
+      document.getElementById('btn-cta-review-starred').addEventListener('click', () => {
+        state.ui.deckFilter = 'bookmarked';
+        state.ui.initialLetter = 'ALL';
+        document.getElementById('select-initial-letter').value = 'ALL';
+        state.ui.orderMode = 'shuffle';
+        startStudyRound(true);
+      });
+
+      document.getElementById('btn-summary-reshuffle-all').addEventListener('click', () => {
+        state.ui.deckFilter = 'all';
+        state.ui.orderMode = 'shuffle';
+        startStudyRound(true);
+      });
+
+      document.getElementById('btn-summary-clear-stars').addEventListener('click', () => {
+        showConfirmModal(
+          '★ブックマークをすべて解除',
+          'すべての単語の★ブックマークを解除しますか？',
+          'すべて解除する',
+          () => {
+            state.words.forEach((w) => (w.bookmarked = false));
+            saveState();
+            updateCountersAndBadges();
+            renderStudyView();
+            showToast('すべての★を解除しました');
+          }
+        );
+      });
+
+      // Tab 2: 単語一覧・一括追加イベント
+      document.getElementById('btn-run-bulk-import').addEventListener('click', executeBulkImport);
+      document.getElementById('btn-json-export').addEventListener('click', exportDeckJson);
+      document.getElementById('file-json-import').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) importDeckJson(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btn-reset-starter-deck').addEventListener('click', () => {
+        showConfirmModal(
+          '初期25語デッキに戻す',
+          '現在の単語データと学習記録をリセットし、初期のTOEIC頻出多義語25語に戻しますか？',
+          '初期状態に戻す',
+          () => {
+            initStarterDeck();
+            saveState();
+            populateLetterDropdowns();
+            updateCountersAndBadges();
+            renderManagerList();
+            startStudyRound();
+            showToast('初期25語デッキにリセットしました');
+          }
+        );
+      });
+
+      const managerSearchInput = document.getElementById('manager-search-input');
+      const clearSearchBtn = document.getElementById('btn-clear-manager-search');
+      managerSearchInput.addEventListener('input', (e) => {
+        state.ui.managerSearch = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.ui.managerSearch);
+        renderManagerList();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        state.ui.managerSearch = '';
+        managerSearchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderManagerList();
+      });
+
+      document.querySelectorAll('.mfilter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.ui.managerFilter = btn.dataset.mfilter;
+          renderManagerList();
+        });
+      });
+
+      document.getElementById('manager-letter-select').addEventListener('change', (e) => {
+        state.ui.managerLetter = e.target.value;
+        renderManagerList();
+      });
+
+      // 一覧内の操作（🔊・★・削除）イベント委譲
+      document.getElementById('manager-word-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const word = state.words.find((w) => w.id === id);
+        if (!word) return;
+
+        const action = btn.dataset.action;
+        if (action === 'speak') {
+          speakWord(word.en);
+        } else if (action === 'star') {
+          word.bookmarked = !word.bookmarked;
+          saveState();
+          updateCountersAndBadges();
+          renderManagerList();
+        } else if (action === 'delete') {
+          showConfirmModal(
+            '単語の削除',
+            `「${word.en}」をデッキから削除しますか？`,
+            '削除する',
+            () => {
+              state.words = state.words.filter((w) => w.id !== id);
+              saveState();
+              populateLetterDropdowns();
+              updateCountersAndBadges();
+              renderManagerList();
+              startStudyRound();
+              showToast(`「${word.en}」を削除しました`);
+            }
+          );
+        }
+      });
+
+      // キーボードショートカット (Space/Enter: めくる, ←/1: 要復習★, →/2: 覚えた, B: ★切替, R: シャッフル, S: 音声)
+      document.addEventListener('keydown', (e) => {
+        const tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (!document.getElementById('confirm-modal').classList.contains('hidden')) return;
+        if (state.ui.activeTab !== 'study') return;
+
+        if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          state.ui.orderMode = 'shuffle';
+          startStudyRound();
+          showToast('🔀 デッキをシャッフルしました');
+          return;
+        }
+
+        if (state.session.isSummary || state.session.deckIds.length === 0) return;
+
+        if (e.code === 'Space' || e.key === 'Enter') {
+          e.preventDefault();
+          flipCurrentCard();
+        } else if (e.key === 'ArrowLeft' || e.key === '1') {
+          e.preventDefault();
+          submitCardResult('review');
+        } else if (e.key === 'ArrowRight' || e.key === '2') {
+          e.preventDefault();
+          submitCardResult('mastered');
+        } else if (e.key === 'b' || e.key === 'B') {
+          e.preventDefault();
+          toggleCurrentStar();
+        } else if (e.key === 's' || e.key === 'S') {
+          e.preventDefault();
+          const word = state.words.find((w) => w.id === state.session.deckIds[state.session.currentIndex]);
+          if (word) speakWord(word.en);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 10. 初期化起動
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyTheme();
+      populateLetterDropdowns();
+      updateCountersAndBadges();
+      bindAllEvents();
+      startStudyRound();
+    });
+  </script>
+</body>
+</html>
